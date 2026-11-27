@@ -21,6 +21,28 @@ export const ALLOWED_LANGUAGES = [
   "Tamil"
 ];
 
+// Map locale codes to language names for API flexibility
+const LANGUAGE_LOCALE_MAP = {
+  "en-IN": "English",
+  "en-US": "English",
+  "en": "English",
+  "te-IN": "Telugu",
+  "te": "Telugu",
+  "hi-IN": "Hindi",
+  "hi": "Hindi",
+  "kn-IN": "Kannada",
+  "kn": "Kannada",
+  "ta-IN": "Tamil",
+  "ta": "Tamil"
+};
+
+function normalizeLanguage(raw) {
+  if (!raw || typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (ALLOWED_LANGUAGES.includes(trimmed)) return trimmed;
+  return LANGUAGE_LOCALE_MAP[trimmed] || "";
+}
+
 export const ALLOWED_STATUSES = [
   "Submitted",
   "Assigned",
@@ -70,7 +92,7 @@ function validateCreatePayload(body) {
 
   const description = typeof body.description === "string" ? body.description.trim() : "";
   const location = typeof body.location === "string" ? body.location.trim() : "";
-  const language = typeof body.language === "string" ? body.language.trim() : "";
+  const language = normalizeLanguage(body.language);
   const duration = typeof body.duration === "string" ? body.duration.trim().slice(0, 100) : "";
   const userIdRaw = body.user_id ?? body.userId ?? "citizen-demo";
   const userId = typeof userIdRaw === "string" && userIdRaw.trim()
