@@ -193,10 +193,34 @@ ex.innerText=map[lang]||map['en'];
 function pickCat(btn){document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));btn.classList.add("active");currentCat=btn.innerText;}
 function pickUrg(el){document.querySelectorAll(".urg").forEach(u=>u.classList.remove("active"));el.classList.add("active");}
 function toggleAnon(){anon=!anon;document.getElementById("anonBtn").innerText=anon?"ON ✅":"OFF";alert(anon?"Anonymous ON - Your name hidden!":"Anonymous OFF");}
+let recognition=null;
 function startVoice(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Chrome lo open chey!");return;}
+let lang='en-IN';
+document.querySelectorAll(".lang-btn").forEach(b=>{
+if(b.classList.contains("active")){
+if(b.innerText.includes("Telugu")) lang='te-IN';
+else if(b.innerText.includes("Hindi")) lang='hi-IN';
+else if(b.innerText.includes("Kannada")) lang='kn-IN';
+else if(b.innerText.includes("Tamil")) lang='ta-IN';
+else if(b.innerText.includes("Malayalam")) lang='ml-IN';
+else if(b.innerText.includes("Marathi")) lang='mr-IN';
+else if(b.innerText.includes("Bengali")) lang='bn-IN';
+}});
+recognition=new SR();
+recognition.lang=lang;
 document.getElementById("recBox").style.display="block";
-document.getElementById("recText").innerText='"Listening... Cheppandi..."';
-setTimeout(()=>{document.getElementById("recText").innerText='"Ma street lo street light 3 days nunchi velagatledu, near RTC bus stand, Chittoor"';},1200);
+document.getElementById("recText").innerText="Listening... Cheppandi... 🎤";
+recognition.onresult=function(e){
+let t=e.results[0][0].transcript;
+document.getElementById("recText").innerText='"'+t+'"';
+};
+recognition.onerror=function(e){
+if(e.error=='not-allowed') alert("Mic Permission ivvu! Chrome lo Lock icon nokki Allow chey!");
+else alert("Malli try chey! Error: "+e.error);
+};
+recognition.start();
 }
 function confirmVoice(){
 let t=document.getElementById("recText").innerText.replace(/"/g,"");
