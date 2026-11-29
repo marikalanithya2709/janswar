@@ -6,127 +6,229 @@
 <title>JanSwar - Civic Services - Speak. Report. Track.</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0f172a;color:white;min-height:100vh}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#1e293b;position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:800}
-.tag{font-size:11px;color:#94a3b8;letter-spacing:2px;margin-top:2px}
-.live{font-size:12px;background:#dc2626;padding:5px 10px;border-radius:20px;font-weight:700}
-.hero{padding:28px 20px 10px;text-align:center}
-.hero h1{font-size:32px;line-height:1.2}
-.hero h1 span{color:#38bdf8}
-.hero p{color:#cbd5e1;margin-top:12px;font-size:15px;line-height:1.5}
-.big-btn{display:block;width:calc(100% - 40px);margin:20px auto 10px;background:#2563eb;color:white;border:none;padding:18px;border-radius:16px;font-size:18px;font-weight:800;cursor:pointer}
-.big-btn:active{transform:scale(0.98)}
-.card{background:#1e293b;margin:16px 20px;padding:18px;border-radius:18px}
-.card h3{margin-bottom:10px}
-.pill{display:inline-block;background:#0f172a;padding:6px 12px;border-radius:20px;font-size:12px;margin:4px 4px 0 0;color:#cbd5e1}
-input,select,textarea{width:100%;padding:13px;margin-top:10px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:white;font-size:15px}
-label{font-size:13px;color:#94a3b8;margin-top:14px;display:block}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
+body{background:#07120f;color:#e8f5ef;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#0a1f1a;position:sticky;top:0;z-index:20;border-bottom:1px solid #1e3a32}
+.logo{font-size:20px;font-weight:800}
+.logo span{color:#4ade80}
+.tag{font-size:10px;color:#94a3b8;letter-spacing:1.5px}
+.nav{display:flex;gap:14px;font-size:13px;font-weight:600;color:#cbd5e1;overflow-x:auto;white-space:nowrap}
+.nav b{color:white}
+.hero{padding:22px 16px 8px;text-align:center}
+.hero h1{font-size:30px;line-height:1.2}
+.hero h1 span{color:#4ade80}
+.hero p{color:#a7b8b0;margin-top:10px;font-size:14px;line-height:1.5}
+.section{padding:18px 16px 4px}
+.section h3{font-size:12px;letter-spacing:1.5px;color:#7ee2a8;margin-bottom:12px}
+.lang-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.lang-btn{padding:10px 16px;border-radius:30px;border:1px solid #2a4a3f;background:#10261f;color:#d1d5db;white-space:nowrap;cursor:pointer;font-size:13px}
+.lang-btn.active{background:#e8f5ef;color:#07120f;font-weight:800}
+.speak-btn{display:block;width:100%;margin:6px 0;background:linear-gradient(90deg,#4ade80,#22d3ee);color:#07120f;border:none;padding:18px;border-radius:30px;font-size:17px;font-weight:800;cursor:pointer}
+.example{font-size:13px;color:#9fb3a9;margin-top:12px;line-height:1.5}
+.recognized{background:#0f2e25;border:1px solid #1e4a3a;border-radius:16px;padding:14px;margin-top:12px}
+.recognized p{font-size:16px;font-weight:600;margin-top:4px}
+.mini-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mini{padding:8px 12px;border-radius:20px;border:1px solid #2a4a3f;background:#10261f;color:white;font-size:12px;cursor:pointer}
+.mini.green{border-color:#4ade80;color:#4ade80}
+.mini.red{border-color:#f87171;color:#f87171}
+.card{background:#0d211b;border:1px solid #1a382e;margin:16px;border-radius:20px;padding:16px}
+.card h3{font-size:13px;letter-spacing:1px;color:#7ee2a8;margin-bottom:14px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{padding:14px;border-radius:14px;background:#07120f;border:1px solid #27493c;color:white;text-align:left;font-size:14px;cursor:pointer}
+.cat.active{background:#e8f5ef;color:#07120f;font-weight:800;border-color:#fff}
+input,textarea,select{width:100%;padding:14px;margin-top:8px;border-radius:14px;border:1px solid #27493c;background:#07120f;color:white;font-size:14px}
+label{font-size:13px;color:#a7b8b0;margin-top:14px;display:block}
+.photo-box{border:2px dashed #2a4a3f;border-radius:16px;padding:18px;text-align:center;margin-top:12px;cursor:pointer}
+.photo-box img{width:100%;border-radius:12px;margin-top:10px;max-height:220px;object-fit:cover}
+.btn{width:100%;padding:16px;border:none;border-radius:30px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+.btn-grad{background:linear-gradient(90deg,#4ade80,#22d3ee);color:#07120f}
+.btn-green{background:#4ade80;color:#07120f}
 .btn-blue{background:#2563eb;color:white}
-.btn-green{background:#16a34a;color:white}
-.btn-orange{background:#ea580c;color:white}
-.issue{background:#0f172a;padding:14px;border-radius:14px;margin-top:12px;border-left:4px solid #f59e0b}
+.issue{background:#07120f;padding:14px;border-radius:14px;margin-top:12px;border:1px solid #27493c}
+.issue img{width:100%;border-radius:10px;margin-top:8px;max-height:160px;object-fit:cover}
 .issue b{font-size:15px}
 .issue p{font-size:13px;color:#94a3b8;margin-top:4px}
+.pill{display:inline-block;background:#07120f;border:1px solid #27493c;padding:6px 12px;border-radius:20px;font-size:12px;margin:4px 4px 0 0}
 .badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-top:8px}
 .badge-yellow{background:#fef08a;color:#854d0e}
 .badge-green{background:#bbf7d0;color:#14532d}
-.bottom{padding:10px 20px 40px;text-align:center;color:#64748b;font-size:12px}
+.tabs{display:flex;gap:8px;margin:16px;overflow-x:auto}
+.tab{padding:10px 16px;border-radius:20px;background:#10261f;border:1px solid #2a4a3f;color:white;white-space:nowrap;cursor:pointer}
+.tab.active{background:#4ade80;color:#07120f;font-weight:800}
 .hidden{display:none}
-.lang-btn{padding:8px 12px;border-radius:20px;border:1px solid #334155;background:#0f172a;color:white;cursor:pointer}
-.lang-btn.active{background:#2563eb}
+.bottom{padding:16px;text-align:center;color:#64748b;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
 
 <div class="topbar">
-<div>
-<div class="logo">JanSwar 🇮🇳 - Civic Services 📢</div>
-<div class="tag">SPEAK. REPORT. TRACK.</div>
+<div><div class="logo">JanSwar 🇮🇳 <span>- Civic Services 📢</span></div><div class="tag">SPEAK. REPORT. TRACK.</div></div>
+<div style="font-size:12px">🌐 English</div>
 </div>
-<div class="live">● LIVE</div>
+
+<div class="nav" style="padding:12px 16px">
+<span><b>🏠 Home</b></span><span>🎤 Speak</span><span>🔍 Track</span><span>📋 My Complaints</span>
 </div>
 
 <div class="hero">
 <h1>Your Voice,<br><span>Your City's Fix.</span></h1>
-<p>Don't type long forms. Just speak in Telugu, Hindi or English. JanSwar converts your voice to a civic complaint.</p>
-<div style="margin-top:16px">
-<button class="lang-btn active" onclick="setLang('te',this)">Telugu</button>
-<button class="lang-btn" onclick="setLang('hi',this)">Hindi</button>
-<button class="lang-btn" onclick="setLang('en',this)">English</button>
+<p>Don't type long forms. Just speak in Telugu, Hindi, Kannada, Tamil or English. Add photo proof and track it.</p>
+</div>
+
+<div class="section">
+<h3>CHOOSE YOUR LANGUAGE</h3>
+<div class="lang-row">
+<button class="lang-btn active" onclick="setLang(this,'en')">English (English)</button>
+<button class="lang-btn" onclick="setLang(this,'te')">Telugu (తెలుగు)</button>
+<button class="lang-btn" onclick="setLang(this,'hi')">Hindi (हिन्दी)</button>
+<button class="lang-btn" onclick="setLang(this,'kn')">Kannada (ಕನ್ನಡ)</button>
+<button class="lang-btn" onclick="setLang(this,'ta')">Tamil (தமிழ்)</button>
 </div>
 </div>
 
-<button class="big-btn" onclick="startVoice()">🎤 TAP TO SPEAK - CHEPPANDI</button>
+<div class="section">
+<h3>SPEAK YOUR COMPLAINT</h3>
+<button class="speak-btn" onclick="startVoice()">🎤 Tap to Speak Complaint</button>
+<p class="example" id="exampleTxt">Example (English): "The streetlight near my house has not been working for 3 days"</p>
+<div class="recognized" id="recBox" style="display:none">
+<div style="font-size:11px;letter-spacing:1px;color:#7ee2a8">RECOGNIZED SPEECH</div>
+<p id="recText">"RTC Bus stand, Chittoor."</p>
+<div class="mini-row">
+<button class="mini green" onclick="confirmVoice()">✅ Confirm</button>
+<button class="mini" onclick="editVoice()">✏️ Edit</button>
+<button class="mini" onclick="startVoice()">🔄 Speak Again</button>
+<button class="mini red" onclick="cancelVoice()">❌ Cancel</button>
+</div>
+</div>
+</div>
 
 <div class="card">
-<h3>🎙️ Voice to Complaint</h3>
-<p style="font-size:13px;color:#94a3b8">Tap above and speak like: "Ma street lo 3 days nunchi street light velagatledu"</p>
-<textarea id="voiceText" rows="3" placeholder="Your voice will appear here... Example: Road lo pedda pothole undi, bike lu padipothunnayi"></textarea>
-<label>Category</label>
-<select id="cat"><option>Road / Pothole</option><option>Street Light</option><option>Water Problem</option><option>Garbage</option><option>Drainage</option><option>Other</option></select>
-<label>Location</label>
-<input id="loc" placeholder="Ex: Gajwel, Siddipet">
-<button class="btn btn-blue" onclick="submitIssue()">Submit Complaint →</button>
-<p style="font-size:11px;color:#64748b;margin-top:8px;text-align:center">No login needed. Demo version - data saves in this phone.</p>
+<h3>📝 VERIFY CATEGORY & LOCATION</h3>
+<label>Complaint Category *</label>
+<div class="cat-grid" style="margin-top:10px">
+<button class="cat" onclick="pickCat(this)">💡 Streetlight</button>
+<button class="cat" onclick="pickCat(this)">🗑️ Garbage</button>
+<button class="cat" onclick="pickCat(this)">🕳️ Pothole / Road</button>
+<button class="cat" onclick="pickCat(this)">💧 Water Supply</button>
+<button class="cat" onclick="pickCat(this)">🌊 Drainage</button>
+<button class="cat" onclick="pickCat(this)">📦 Other</button>
+</div>
+<label>How long has this problem existed? (Optional)</label>
+<input id="days" placeholder="Example: 3 days">
+<label>Location *</label>
+<input id="loc" placeholder="Example: Near RTC bus stand, Chittoor">
+<button class="btn btn-grad" onclick="speakLocation()">🎤 Speak Location</button>
+<label>📸 Add Photo Proof (Optional but Powerful!)</label>
+<div class="photo-box" onclick="document.getElementById('photoInput').click()">
+<div style="font-size:30px">📸</div>
+<div style="font-size:14px;font-weight:700;margin-top:6px">Tap to Add Photo</div>
+<div style="font-size:12px;color:#94a3b8">Take photo of pothole / garbage / broken light</div>
+<img id="photoPreview" style="display:none">
+<input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(event)">
+</div>
+<label>Your Complaint Details</label>
+<textarea id="voiceText" rows="3" placeholder="Your voice will appear here..."></textarea>
+<button class="btn btn-green" onclick="reviewComplaint()">Review & Confirm Details →</button>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('all',this)">All Issues</button>
+<button class="tab" onclick="showTab('mine',this)">My Complaints</button>
+<button class="tab" onclick="showTab('track',this)">Track Status</button>
 </div>
 
 <div class="card">
-<h3>📍 Live Issues Near You</h3>
+<h3>📍 LIVE ISSUES NEAR YOU</h3>
 <div id="issuesList"></div>
 </div>
 
 <div class="card">
-<h3>🏆 Leaderboard - Top Reporters</h3>
-<p style="font-size:13px;color:#cbd5e1">🥇 Priya S. - 42 Reports - Gajwel</p>
-<p style="font-size:13px;color:#cbd5e1;margin-top:6px">🥈 Rahul K. - 31 Reports - Siddipet</p>
-<p style="font-size:13px;color:#cbd5e1;margin-top:6px">🥉 You - <span id="myCount">0</span> Reports - Keep Going!</p>
+<h3>🏆 LEADERBOARD</h3>
+<p style="font-size:13px">🥇 Priya S. - 42 Reports - Gajwel</p>
+<p style="font-size:13px;margin-top:6px">🥈 Rahul K. - 31 Reports - Siddipet</p>
+<p style="font-size:13px;margin-top:6px">🥉 You - <span id="myCount">0</span> Reports</p>
 </div>
 
 <div class="card">
-<h3>📊 Your Impact</h3>
-<span class="pill">Issues Reported: <b id="count1">0</b></span>
-<span class="pill">Resolved: <b>1</b></span>
-<span class="pill">In Progress: <b>2</b></span>
+<h3>📊 YOUR IMPACT</h3>
+<span class="pill">Reported: <b id="count1">0</b></span><span class="pill">Resolved: <b>1</b></span><span class="pill">In Progress: <b>2</b></span>
 </div>
 
-<div class="bottom">JanSwar - Civic Services<br>Made for Gajwel | Speak. Report. Track.</div>
+<div class="bottom">JanSwar 🇮🇳 - Civic Services 📢<br>Made for Gajwel | Speak. Report. Track.<br>Photo + Voice = Fast Fix!</div>
 
 <script>
-let issues = [
-{title:"Street Light Not Working - Main Road",desc:"3 days nunchi light velagatledu, night time chala dark ga undi.",loc:"Gajwel",status:"In Progress",votes:24},
-{title:"Big Pothole Near Bus Stand",desc:"Bike lu slip avthunnayi, urgent ga repair cheyali.",loc:"Siddipet",status:"Pending",votes:18}
+let currentCat="Streetlight";
+let photoData="";
+let issues=[
+{title:"Street Light Not Working - Main Road",desc:"3 days nunchi light velagatledu, night time chala dark.",loc:"Gajwel",status:"In Progress",votes:24,img:""},
+{title:"Big Pothole Near Bus Stand",desc:"Bike lu slip avthunnayi, urgent repair cheyali.",loc:"Chittoor",status:"Pending",votes:18,img:""}
 ];
+function setLang(btn,lang){
+document.querySelectorAll(".lang-btn").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+let ex=document.getElementById("exampleTxt");
+if(lang=='te') ex.innerText='Example (Telugu): "Ma intiki daggara street light 3 rojulu nunchi velagatledu"';
+else if(lang=='hi') ex.innerText='Example (Hindi): "Mere ghar ke paas streetlight 3 din se kaam nahi kar rahi"';
+else if(lang=='kn') ex.innerText='Example (Kannada): "Nanna mane hattira streetlight 3 dina dinda kelasa madalla"';
+else if(lang=='ta') ex.innerText='Example (Tamil): "En veedu pakkathula streetlight 3 naal a work aagala"';
+else ex.innerText='Example (English): "The streetlight near my house has not been working for 3 days"';
+}
+function pickCat(btn){
+document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));
+btn.classList.add("active"); currentCat=btn.innerText;
+}
+function startVoice(){
+document.getElementById("recBox").style.display="block";
+document.getElementById("recText").innerText='"Listening... Cheppandi..."';
+setTimeout(()=>{document.getElementById("recText").innerText='"Ma street lo street light 3 days nunchi velagatledu, near RTC bus stand, Chittoor"';},1200);
+}
+function confirmVoice(){
+let t=document.getElementById("recText").innerText.replace(/"/g,"");
+document.getElementById("voiceText").value=t;
+document.getElementById("loc").value="Near RTC bus stand, Chittoor";
+alert("Confirmed! ✅ Now select Category + Photo and Review!");
+}
+function editVoice(){
+let n=prompt("Edit your complaint:",document.getElementById("recText").innerText);
+if(n) document.getElementById("recText").innerText=n;
+}
+function cancelVoice(){document.getElementById("recBox").style.display="none";}
+function speakLocation(){
+document.getElementById("loc").value="Listening location...";
+setTimeout(()=>{document.getElementById("loc").value="Near RTC bus stand, Chittoor";alert("Location Captured! ✅");},1000);
+}
+function previewPhoto(e){
+let f=e.target.files[0]; if(!f) return;
+let r=new FileReader();
+r.onload=function(){photoData=r.result;let img=document.getElementById("photoPreview");img.src=photoData;img.style.display="block";};
+r.readAsDataURL(f);
+}
+function reviewComplaint(){
+let t=document.getElementById("voiceText").value;
+let l=document.getElementById("loc").value||"Gajwel";
+if(!t){alert("First Speak / Type your problem!");return;}
+let ok=confirm("REVIEW:\n\nCategory: "+currentCat+"\nLocation: "+l+"\nDetails: "+t+"\nPhoto: "+(photoData?"Yes ✅":"No")+"\n\nSubmit cheyala?");
+if(ok) submitIssue(t,l);
+}
+function submitIssue(t,l){
+issues.unshift({title:currentCat+" - "+l,desc:t,loc:l,status:"Pending",votes:1,img:photoData});
+let cnt=parseInt(document.getElementById("count1").innerText)+1;
+document.getElementById("count1").innerText=cnt;
+document.getElementById("myCount").innerText=cnt;
+render(); alert("Complaint Submitted! 🎉 Tracking ID: JS"+(1000+cnt));
+document.getElementById("voiceText").value=""; photoData=""; document.getElementById("photoPreview").style.display="none";
+}
 function render(){
 let h="";
 issues.forEach((it,i)=>{
-h+=`<div class="issue"><b>${it.title}</b><p>${it.desc}</p><p>📍 ${it.loc} • 👍 ${it.votes} people support this</p><span class="badge ${it.status=='In Progress'?'badge-yellow':'badge-green'}">${it.status}</span> <button onclick="vote(${i})" style="background:#2563eb;color:white;border:none;padding:5px 10px;border-radius:10px;margin-left:6px;cursor:pointer">👍 Support</button></div>`;
+h+=`<div class="issue"><b>${it.title}</b><p>${it.desc}</p>${it.img?`<img src="${it.img}">`:""}<p>📍 ${it.loc} • 👍 ${it.votes} people support</p><span class="badge ${it.status=='In Progress'?'badge-yellow':'badge-green'}">${it.status}</span> <button onclick="vote(${i})" style="background:#4ade80;color:#07120f;border:none;padding:5px 10px;border-radius:10px;margin-left:6px;cursor:pointer;font-weight:700">👍 Support</button></div>`;
 });
 document.getElementById("issuesList").innerHTML=h;
 }
 function vote(i){issues[i].votes++;render();}
-function startVoice(){
-let txt=document.getElementById("voiceText");
-txt.value="Listening... Cheppandi...";
-setTimeout(()=>{txt.value="Ma street lo street light velagatledu, 3 days nunchi dark ga undi.";alert("Voice Recognized! ✅ Now tap Submit!");},1500);
-}
-function submitIssue(){
-let t=document.getElementById("voiceText").value;
-let l=document.getElementById("loc").value || "Gajwel";
-let c=document.getElementById("cat").value;
-if(!t){alert("First Speak / Type your problem!");return;}
-issues.unshift({title:c+" - "+l,desc:t,loc:l,status:"Pending",votes:1});
-let cnt=parseInt(document.getElementById("count1").innerText)+1;
-document.getElementById("count1").innerText=cnt;
-document.getElementById("myCount").innerText=cnt;
-render();
-alert("Complaint Submitted! 🎉 Tracking ID: JS"+(1000+cnt));
-document.getElementById("voiceText").value="";
-}
-function setLang(l,btn){
-document.querySelectorAll(".lang-btn").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+function showTab(type,btn){
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active")); btn.classList.add("active");
+if(type=='track') alert("Track: Enter your Tracking ID like JS1001 to see status - Demo: Your last complaint is Pending");
+if(type=='mine') alert("My Complaints: You have "+document.getElementById("count1").innerText+" complaints!");
 }
 render();
 </script>
