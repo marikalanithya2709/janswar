@@ -35,6 +35,13 @@ label{font-size:14px;color:#cbd5e1}
 .success h1{color:#0f4c81;margin:10px 0}
 .badge{padding:5px 10px;border-radius:20px;color:white;font-size:12px}.pending{background:#f59e0b}.progress{background:#3b82f6}.resolved{background:#22c55e}
 .trackCard{background:#1e293b;padding:14px;border-radius:12px;margin:10px 0}
+.photoBox{border:2px dashed #334155;border-radius:12px;padding:16px;text-align:center;margin:10px 0;background:#0f172a;cursor:pointer}
+.photoBox img{max-width:100%;border-radius:10px;margin-top:10px}
+.upBtn{padding:8px 16px;border-radius:20px;border:1px solid #f59e0b;background:#451a03;color:#fde68a;cursor:pointer;font-weight:800;margin-top:8px}
+.upBtn:disabled{opacity:.5}
+.priority{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.high{background:#ef4444;color:white}.med{background:#f59e0b;color:black}.low{background:#334155;color:white}
+.complaintImg{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin:10px 0}
+.sortRow{display:flex;gap:8px;margin-bottom:10px}
 @media(max-width:600px){.nav{display:none}}
 </style>
 </head>
@@ -75,6 +82,17 @@ label{font-size:14px;color:#cbd5e1}
 <label>Location *</label>
 <input id="loc" placeholder="Example: Near RTC bus stand, Chittoor">
 <button class="locBtn" onclick="startVoice('location')">🎤 Speak Location</button>
+
+<label style="display:block;margin-top:16px">📸 Add Photo Proof (Optional but Powerful!)</label>
+<div class="photoBox" onclick="document.getElementById('photoInput').click()">
+<div style="font-size:28px">📸</div>
+<div style="font-weight:700;margin-top:6px">Tap to Take / Upload Photo</div>
+<div style="font-size:12px;color:#94a3b8">Pothole, Garbage, Broken Light - Photo proof tho complaint strong avthundi!</div>
+<input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(event)">
+<img id="photoPreview" style="display:none">
+<p id="photoName" style="font-size:12px;color:#34d399;margin-top:6px"></p>
+</div>
+
 <button class="confirmBtn" onclick="reviewConfirm()">Review & Confirm Details →</button>
 <p id="err" style="color:#f87171;margin-top:10px;font-weight:bold"></p>
 </div>
@@ -85,6 +103,7 @@ label{font-size:14px;color:#cbd5e1}
 <p><b>Category:</b> <span id="rCat"></span></p>
 <p><b>Location:</b> <span id="rLoc"></span></p>
 <p><b>Duration:</b> <span id="rDur"></span></p>
+<p><b>Photo:</b> <span id="rPhoto">No photo</span></p>
 <p><b>Language:</b> <span id="rLang"></span></p>
 <button class="confirmBtn" onclick="submitFinal()">✅ Yes, Submit Complaint</button>
 <button class="sbtn" style="margin-top:10px;width:100%" onclick="document.getElementById('reviewCard').style.display='none'">✏️ Change Details</button>
@@ -100,7 +119,12 @@ label{font-size:14px;color:#cbd5e1}
 <div id="trackRes"></div>
 </div>
 
-<h2 id="list">MY COMPLAINTS</h2>
+<h2 id="list">🔥 COMMUNITY COMPLAINTS - Most Upvoted First!</h2>
+<div class="sortRow">
+<button class="sbtn" onclick="setSort('votes')">🔥 Most Upvoted</button>
+<button class="sbtn" onclick="setSort('latest')">🕒 Latest</button>
+<button class="sbtn" onclick="setSort('priority')">🚨 High Priority</button>
+</div>
 <div id="myList"></div>
 </div>
 
@@ -112,18 +136,20 @@ const LANGS=[
  {name:'Kannada',native:'ಕನ್ನಡ',code:'kn-IN',ex:'Example (Kannada): "Namma mane hattira street light 3 dina dinda kelasa madalla."'},
  {name:'Tamil',native:'தமிழ்',code:'ta-IN',ex:'Example (Tamil): "En veetuku pakkathula street light 3 naalaga velai seiyala."'}
 ];
-let curLang=LANGS[0], curCat='', transcript='', mode='complaint';
-let complaints=JSON.parse(localStorage.getItem('janswar2')||'[]');
+let curLang=LANGS[0], curCat='', transcript='', mode='complaint', curPhoto='', curSort='votes';
+let complaints=JSON.parse(localStorage.getItem('janswar3')||'[]');
 if(complaints.length==0){complaints=[
- {id:'JAN-A1B2C3D4',desc:'The streetlight near my house has not been working for three days.',cat:'Streetlight',loc:'Near RTC bus stand, Chittoor',lang:'English',status:'In Progress',date:new Date().toLocaleDateString()},
- {id:'JAN-E5F6G7H8',desc:'Garbage has not been collected for 3 days.',cat:'Garbage',loc:'Kukatpally, Hyderabad',lang:'English',status:'Submitted',date:new Date().toLocaleDateString()}
+ {id:'JAN-A1B2C3D4',desc:'The streetlight near my house has not been working for three days.',cat:'Streetlight',loc:'Near RTC bus stand, Chittoor',lang:'English',status:'In Progress',votes:14,photo:'',date:new Date().toLocaleDateString()},
+ {id:'JAN-E5F6G7H8',desc:'Garbage has not been collected for 3 days. Photo proof attached!',cat:'Garbage',loc:'Kukatpally, Hyderabad',lang:'English',status:'Submitted',votes:9,photo:'',date:new Date().toLocaleDateString()},
+ {id:'JAN-X9Y8Z7W6',desc:'Big pothole, bikes are falling. Very dangerous!',cat:'Pothole / Road',loc:'Ameerpet, Hyderabad',lang:'Telugu',status:'Submitted',votes:5,photo:'',date:new Date().toLocaleDateString()}
 ];save();}
-function save(){localStorage.setItem('janswar2',JSON.stringify(complaints));renderList();}
+function save(){try{localStorage.setItem('janswar3',JSON.stringify(complaints));}catch(e){} renderList();}
+function getPriority(v){if(v>=10) return '<span class="priority high">🔥 HIGH PRIORITY</span>'; if(v>=5) return '<span class="priority med">⚠️ MEDIUM</span>'; return '<span class="priority low">LOW</span>';}
 function renderLangs(){
  document.getElementById('langs').innerHTML=LANGS.map((l,i)=>`<button class="pill ${l.name===curLang.name?'active':''}" onclick="setLang(${i})">${l.name} (${l.native})</button>`).join('');
  document.getElementById('exampleText').innerText=LANGS.find(l=>l.name===curLang.name).ex;
 }
-function setLang(i){curLang=LANGS[i];renderLangs();speak('Language changed to '+curLang.name,curLang.code);}
+function setLang(i){curLang=LANGS[i];renderLangs();}
 function renderCats(){
  const cats=['Streetlight','Garbage','Pothole / Road','Water Supply','Drainage','Other'];
  document.getElementById('catGrid').innerHTML=cats.map(c=>`<button class="cat ${c===curCat?'active':''}" onclick="pickCat('${c}')">${c}</button>`).join('');
@@ -138,27 +164,35 @@ function detectCat(t){
  if(l.includes('drain')||l.includes('sewer')||l.includes('nala')||l.includes('kaluvu')) return 'Drainage';
  return 'Other';
 }
-function speak(text,code){
- try{let u=new SpeechSynthesisUtterance(text);u.lang=code||curLang.code;window.speechSynthesis.speak(u);}catch(e){}
+function speak(text,code){try{let u=new SpeechSynthesisUtterance(text);u.lang=code||curLang.code;window.speechSynthesis.speak(u);}catch(e){}}
+function previewPhoto(e){
+ let f=e.target.files[0]; if(!f) return;
+ let r=new FileReader();
+ r.onload=(ev)=>{
+   curPhoto=ev.target.result;
+   let img=document.getElementById('photoPreview'); img.src=curPhoto; img.style.display='block';
+   document.getElementById('photoName').innerText='✅ Photo attached: '+f.name;
+ };
+ r.readAsDataURL(f);
 }
 function startVoice(m){
  mode=m;
  let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Rec){alert('Voice not supported in this browser. Please type instead. Use Chrome.');return;}
+ if(!Rec){alert('Voice not supported. Use Chrome.');return;}
  let rec=new Rec();rec.lang=curLang.code;rec.interimResults=false;
  let btn=document.getElementById('micBtn');btn.innerText='🎧 Listening... Please speak...';btn.classList.add('listening');
  rec.start();
  rec.onresult=(e)=>{
    let text=e.results[0][0].transcript;
    btn.innerText='🎤 Tap to Speak Complaint';btn.classList.remove('listening');
-   if(mode==='complaint'){transcript=text;document.getElementById('recCard').style.display='block';document.getElementById('recText').innerText='"'+text+'"';curCat=detectCat(text);document.getElementById('detCat').innerText=curCat;renderCats();speak('I heard '+text+'. Category detected as '+curCat+'. Please confirm.',curLang.code);}
+   if(mode==='complaint'){transcript=text;document.getElementById('recCard').style.display='block';document.getElementById('recText').innerText='"'+text+'"';curCat=detectCat(text);document.getElementById('detCat').innerText=curCat;renderCats();}
    if(mode==='location'){document.getElementById('loc').value=text;}
    if(mode==='track'){let clean=text.replace(/[^A-Za-z0-9]/g,'').toUpperCase();document.getElementById('trackId').value=clean;track();}
  };
- rec.onerror=()=>{btn.innerText='🎤 Tap to Speak Complaint';btn.classList.remove('listening');alert("I couldn't understand that clearly. Please repeat your complaint.");};
+ rec.onerror=()=>{btn.innerText='🎤 Tap to Speak Complaint';btn.classList.remove('listening');alert("I couldn't understand. Please repeat.");};
  rec.onend=()=>{btn.innerText='🎤 Tap to Speak Complaint';btn.classList.remove('listening');};
 }
-function confirmSpeech(){document.getElementById('err').innerText='✅ Confirmed! Now verify category & location below and click Review & Confirm.';speak('Confirmed. Please verify category and location.',curLang.code);window.scrollTo(0,document.body.scrollHeight);}
+function confirmSpeech(){document.getElementById('err').innerText='✅ Confirmed! Now verify category, location & photo below.';}
 function editSpeech(){document.getElementById('editBox').style.display='block';document.getElementById('editBox').value=transcript;document.getElementById('saveEditBtn').style.display='block';}
 function saveEdit(){transcript=document.getElementById('editBox').value;document.getElementById('recText').innerText='"'+transcript+'"';curCat=detectCat(transcript);document.getElementById('detCat').innerText=curCat;renderCats();document.getElementById('editBox').style.display='none';document.getElementById('saveEditBtn').style.display='none';}
 function cancelSpeech(){transcript='';curCat='';document.getElementById('recCard').style.display='none';renderCats();}
@@ -166,36 +200,61 @@ function reviewConfirm(){
  if(!transcript){document.getElementById('err').innerText='⚠️ Please speak your complaint first.';return;}
  if(!curCat){document.getElementById('err').innerText='⚠️ Please select a category.';return;}
  let loc=document.getElementById('loc').value.trim();
- if(!loc){document.getElementById('err').innerText='⚠️ Please tell me the location of the problem.';speak('Please tell me the location of the problem.',curLang.code);return;}
+ if(!loc){document.getElementById('err').innerText='⚠️ Please tell me the location.';return;}
  document.getElementById('err').innerText='';
  document.getElementById('reviewCard').style.display='block';
  document.getElementById('rDesc').innerText=transcript;
  document.getElementById('rCat').innerText=curCat;
  document.getElementById('rLoc').innerText=loc;
  document.getElementById('rDur').innerText=document.getElementById('duration').value||'Not mentioned';
+ document.getElementById('rPhoto').innerText=curPhoto?'✅ Photo Attached':'No photo';
  document.getElementById('rLang').innerText=curLang.name;
- speak('Please review. Category '+curCat+', Location '+loc+'. Do you want to submit?',curLang.code);
 }
 function submitFinal(){
  let id='JAN-'+Math.random().toString(36).slice(2,10).toUpperCase();
- let c={id,desc:transcript,cat:curCat,loc:document.getElementById('loc').value,lang:curLang.name,status:'Submitted',date:new Date().toLocaleString()};
+ let c={id,desc:transcript,cat:curCat,loc:document.getElementById('loc').value,lang:curLang.name,status:'Submitted',votes:0,photo:curPhoto,date:new Date().toLocaleString()};
  complaints.unshift(c);save();
  document.getElementById('successCard').style.display='block';
- document.getElementById('successCard').innerHTML=`<div class="success"><h2>✅ Complaint Submitted Successfully!</h2><h1>${id}</h1><p>${c.cat} | ${c.loc} | Status: Submitted</p><p>Save this ID to track your complaint.</p></div>`;
+ document.getElementById('successCard').innerHTML=`<div class="success"><h2>✅ Complaint Submitted Successfully!</h2><h1>${id}</h1><p>${c.cat} | ${c.loc} | Status: Submitted</p><p>${c.photo?'📸 Photo Proof Attached!':''}</p><p>Save this ID to track your complaint.</p></div>`;
  document.getElementById('reviewCard').style.display='none';
+ curPhoto='';document.getElementById('photoPreview').style.display='none';document.getElementById('photoName').innerText='';
  speak('Your complaint has been submitted successfully. Your complaint ID is '+id,curLang.code);
 }
+function upvote(id){
+ let c=complaints.find(x=>x.id===id); if(!c) return;
+ if(localStorage.getItem('voted_'+id)){alert('You already upvoted this complaint!');return;}
+ c.votes++; localStorage.setItem('voted_'+id,'1'); save();
+}
+function setSort(s){curSort=s;renderList();}
 function track(){
  let id=document.getElementById('trackId').value.trim().toUpperCase();
  let c=complaints.find(x=>x.id===id);
  if(!c){document.getElementById('trackRes').innerHTML='<p style="color:#f87171">Complaint not found. Check ID like JAN-XXXXXXXX</p>';return;}
- document.getElementById('trackRes').innerHTML=`<div class="trackCard"><b>${c.id} - ${c.cat}</b><br>${c.desc}<br>📍 ${c.loc}<br>Status: <span class="badge ${c.status==='Submitted'?'pending':c.status==='Resolved'?'resolved':'progress'}">${c.status}</span><br><small>${c.date}</small><br><div style="margin-top:10px">Submitted → Assigned → In Progress → Resolved</div></div>`;
- speak('Your complaint '+c.id+' is currently '+c.status,curLang.code);
+ document.getElementById('trackRes').innerHTML=`<div class="trackCard">${c.photo?`<img src="${c.photo}" class="complaintImg">`:''}<b>${c.id} - ${c.cat}</b><br>${c.desc}<br>📍 ${c.loc}<br>Status: <span class="badge ${c.status==='Submitted'?'pending':c.status==='Resolved'?'resolved':'progress'}">${c.status}</span> | 👍 ${c.votes} votes | ${getPriority(c.votes)}<br><small>${c.date}</small></div>`;
 }
 function renderList(){
- document.getElementById('myList').innerHTML=complaints.map(c=>`<div class="trackCard"><b>${c.id} - ${c.cat}</b> <span class="badge ${c.status==='Submitted'?'pending':c.status==='Resolved'?'resolved':'progress'}">${c.status}</span><p>${c.desc}</p><small>📍 ${c.loc} | ${c.lang} | ${c.date}</small></div>`).join('');
+ let list=[...complaints];
+ if(curSort==='votes') list.sort((a,b)=>b.votes-a.votes);
+ if(curSort==='priority') list.sort((a,b)=>b.votes-a.votes);
+ if(curSort==='latest') list.sort((a,b)=>new Date(b.date)-new Date(a.date));
+ document.getElementById('myList').innerHTML=list.map(c=>`<div class="trackCard">${c.photo?`<img src="${c.photo}" class="complaintImg">`:''}<b>${c.id} - ${c.cat}</b> <span class="badge ${c.status==='Submitted'?'pending':c.status==='Resolved'?'resolved':'progress'}">${c.status}</span> ${getPriority(c.votes)}<p>${c.desc}</p><small>📍 ${c.loc} | ${c.lang} | ${c.date}</small><br><button class="upBtn" onclick="upvote('${c.id}')">👍 Upvote (${c.votes}) - "Me too!"</button><p style="font-size:12px;color:#94a3b8;margin-top:6px">${c.votes} people facing same problem</p></div>`).join('');
 }
 renderLangs();renderCats();renderList();
 </script>
 </body>
 </html>
+### TEST ELA CHEYALI?
+
+*Photo Test:*
+1. Complaint cheppu -> Category select chey
+2. *📸 Tap to Take / Upload Photo* nokku -> Gallery nundi photo select chey / Camera tho photo teyy
+3. Photo preview kanipisthundi ✅
+4. Submit chey - List lo photo tho kanipisthundi!
+
+*Upvote Test:*
+1. Kindhaki scroll chey - *COMMUNITY COMPLAINTS* kanipisthundi
+2. E complaint aina *👍 Upvote* nokku - Count peruguthundi!
+3. *🔥 Most Upvoted* nokkithe ekkuva votes unna complaint paiki vasthundi!
+4. 10+ votes unna complaint ki *🔥 HIGH PRIORITY* badge vasthundi!
+
+*Paste chesava? "PHOTO + UPVOTE DONE" ani cheppu!*
