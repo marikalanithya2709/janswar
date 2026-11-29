@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanSwar - Voice Civic App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f0f4f8;padding:15px}
+header{background:#0f4c81;color:white;padding:20px;text-align:center;border-radius:12px}
+header h1{font-size:30px}
+.card{background:white;padding:20px;border-radius:14px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.btn{background:#ff6b00;color:white;border:none;padding:14px;width:100%;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.btn-blue{background:#0f4c81}
+.voice{background:#e11d48;font-size:18px}
+.badge{padding:4px 10px;border-radius:20px;color:white;font-size:12px}
+.pending{background:#f59e0b}.progress{background:#3b82f6}.resolved{background:#22c55e}
+</style>
+</head>
+<body>
+<header><h1>🇮🇳 JanSwar</h1><p>Voice-First Civic Services | Telugu lo Matladandi!</p></header>
+
+<div class="card">
+<h2>🎤 Voice tho Complaint Chey!</h2>
+<p>Mic nokki cheppandi: "Kukatpally lo pothole undi"</p>
+<button class="btn voice" onclick="startVoice()">🎤 Mic Nokki Matladandi</button>
+<p id="voiceText" style="margin-top:10px;font-weight:bold;color:#0f4c81">Meeku emi kanipinchaledu? Ikkada vastundi...</p>
+</div>
+
+<div class="card">
+<h2>📝 Report Issue</h2>
+<input id="name" placeholder="Mee Peru - Ex: Nithya Sree">
+<select id="cat"><option>Pothole - Road</option><option>Garbage - Chetta</option><option>Water Supply</option><option>Street Light</option><option>Drainage</option></select>
+<input id="loc" placeholder="Location - Ex: Kukatpally, Hyderabad">
+<textarea id="desc" placeholder="Problem ikkada rayandi / Voice tho cheppandi..."></textarea>
+<button class="btn" onclick="submitIssue()">Submit Complaint →</button>
+<p id="msg" style="color:green;font-weight:bold;margin-top:10px"></p>
+</div>
+
+<div class="card">
+<h2>📍 Track Complaint</h2>
+<input id="trackId" placeholder="ID - Ex: JS-1001">
+<button class="btn btn-blue" onclick="track()">Check Status</button>
+<div id="trackRes"></div>
+</div>
+
+<div class="card"><h2>🔥 Recent Issues</h2><div id="list"></div></div>
+
+<script>
+let issues=JSON.parse(localStorage.getItem('janswar')||'[]');
+if(issues.length==0){issues=[{id:'JS-1001',cat:'Pothole - Road',loc:'Kukatpally',desc:'Pedda pothole undi, bikes padipothunnayi',status:'In Progress',votes:12},{id:'JS-1002',cat:'Garbage',loc:'Ameerpet',desc:'3 days nundi garbage teeyaledu',status:'Pending',votes:8},{id:'JS-1003',cat:'Street Light',loc:'LB Nagar',desc:'Light velagatam ledu',status:'Resolved',votes:5}];save();}
+function save(){localStorage.setItem('janswar',JSON.stringify(issues));render();}
+function startVoice(){
+  let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+  rec.lang='te-IN'; rec.start();
+  document.getElementById('voiceText').innerText='🎧 Vintunnanu... Cheppandi...';
+  rec.onresult=(e)=>{
+    let text=e.results[0][0].transcript;
+    document.getElementById('voiceText').innerText='Miru cheppindi: '+text;
+    document.getElementById('desc').value=text;
+    if(text.toLowerCase().includes('pothole')||text.toLowerCase().includes('road')) document.getElementById('cat').value='Pothole - Road';
+    if(text.toLowerCase().includes('garbage')||text.toLowerCase().includes('chetta')) document.getElementById('cat').value='Garbage - Chetta';
+    if(text.toLowerCase().includes('water')||text.toLowerCase().includes('neellu')) document.getElementById('cat').value='Water Supply';
+  };
+}
+function submitIssue(){
+  let cat=document.getElementById('cat').value;
+  let loc=document.getElementById('loc').value||'Hyderabad';
+  let desc=document.getElementById('desc').value||'No description';
+  let id='JS-'+(1000+issues.length+1);
+  issues.unshift({id,cat,loc,desc,status:'Pending',votes:0});
+  save(); document.getElementById('msg').innerText='✅ Success! ID: '+id;
+}
+function render(){
+  document.getElementById('list').innerHTML=issues.map(i=>`<div class="card" style="border:1px solid #eee"><b>${i.id} - ${i.cat}</b> <span class="badge ${i.status=='Pending'?'pending':i.status=='Resolved'?'resolved':'progress'}">${i.status}</span><p>${i.desc}</p><small>📍 ${i.loc} | 👍 ${i.votes}</small><br><button onclick="vote('${i.id}')" style="margin-top:8px;padding:6px 12px;border-radius:20px">👍 Upvote</button> <button onclick="changeStatus('${i.id}')" style="padding:6px 12px;border-radius:20px;background:#0f4c81;color:white;border:none">Update</button></div>`).join('');
+}
+function vote(id){let i=issues.find(x=>x.id==id);i.votes++;save();}
+function changeStatus(id){let i=issues.find(x=>x.id==id);i.status=i.status=='Pending'?'In Progress':i.status=='In Progress'?'Resolved':'Pending';save();}
+function track(){let id=document.getElementById('trackId').value.trim().toUpperCase();let i=issues.find(x=>x.id==id);document.getElementById('trackRes').innerHTML=i?`<p style="margin-top:10px"><b>${i.id} - ${i.cat}</b><br>Status: <b>${i.status}</b><br>${i.desc}</p>`:`<p style="color:red">Not Found!</p>`;}
+render();
+</script>
+</body>
+</html>
