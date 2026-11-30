@@ -1,6 +1,7 @@
 # Janswar – Voice-First Civic Services
 
 **Tagline:** *Speak. Report. Track.*
+**Live Demo:** https://marikalanithya2709.github.io/janswar/
 
 Janswar is a working full-stack prototype for a **Voice-First Civic Complaint Assistant** built for Indian citizens—including elderly users, rural/semi-urban residents, and people uncomfortable typing long forms.
 
